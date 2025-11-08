@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - CarSell</title>
+    <style>
+        :root {
+            --red-primary: #ff4d4d;
+            --red-light:   #ff6666;
+            --red-dark:    #cc0000;
+        }
+        * { box-sizing: border-box; margin:0; padding:0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(to bottom, var(--red-primary), #ffcccc);
+            color: #333;
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+        header {
+            background: rgba(255,77,77,0.9);
+            padding: 1.5rem;
+            text-align:center;
+            position:sticky; top:0; z-index:1000;
+            animation: slideDown 0.6s ease;
+        }
+        @keyframes slideDown { from {transform:translateY(-100%);} to {transform:translateY(0);} }
+
+        nav ul {
+            list-style:none;
+            display:flex;
+            justify-content:center;
+            gap:2rem;
+            flex-wrap:wrap;
+        }
+        nav a {
+            color:#fff;
+            text-decoration:none;
+            font-weight:600;
+            transition:0.3s;
+        }
+        nav a:hover { color:#ffd700; animation:pulse 0.5s; }
+        @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.15);} }
+
+        main { 
+            padding:2rem; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .car-card {
+            background:#fff;
+            border-radius:12px;
+            overflow:hidden;
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+            transition:transform .3s, box-shadow .3s;
+            animation: fadeUp 0.8s ease forwards;
+            opacity:0;
+        }
+        @keyframes fadeUp {
+            from { opacity:0; transform:translateY(30px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+        .car-card:hover {
+            transform:translateY(-12px);
+            box-shadow:0 12px 24px rgba(0,0,0,0.2);
+        }
+        .car-card img { width:100%; height:190px; object-fit:cover; }
+        .car-info { padding:1rem; text-align:center; }
+        .car-info h3 { margin:0.5rem 0; color:var(--red-light); font-size:1.1rem; }
+        .price { font-weight:600; color:var(--red-dark); font-size:1.05rem; }
+        button {
+            background:var(--red-primary);
+            color:#fff;
+            border:none;
+            padding:0.6rem 1.2rem;
+            border-radius:6px;
+            cursor:pointer;
+            transition:background .3s;
+            margin-top:0.5rem;
+            font-weight:600;
+        }
+        button:hover { background:var(--red-dark); }
+
+        footer {
+            background:rgba(255,77,77,0.9);
+            color:#fff;
+            text-align:center;
+            padding:1rem;
+            margin-top:3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .cars-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .cars-grid { grid-template-columns: 1fr; }
+            nav ul { gap:1rem; font-size:0.9rem; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>CarSell</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="new-arrival.html">New Arrival</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h2 style="text-align:center; color:#fff; margin-bottom:1rem;">All Cars</h2>
+    <div class="cars-grid">
+
+        <!-- Car 1 -->
+        <article class="car-card">
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tesla Model S">
+            <div class="car-info">
+                <h3>Tesla Model S</h3>
+                <p class="price">$79,990</p>
+                <p>2023 • Electric</p>
+                <button onclick="alert('Interested in Tesla Model S')">Buy Now</button>
+            </div>
+        </article>
+
+        <!-- Car 2 -->
+        <article class="car-card">
+            <img src="https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg?auto=compress&cs=tinysrgb&w=600" alt="BMW X5">
+            <div class="car-info">
+                <h3>BMW X5</h3>
+                <p class="price">$61,500</p>
+                <p>2022 • Petrol</p>
+                <button onclick="alert('Interested in BMW X5')">Buy Now</button>
+            </div>
+        </article>
+
+        <!-- Car 3 -->
+        <article class="car-card">
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Audi A8">
+            <div class="car-info">
+                <h3>Audi A8</h3>
+                <p class="price">$89,900</p>
+                <p>2024 • Hybrid</p>
+                <button onclick="alert('Interested in Audi A8')">Buy Now</button>
+            </div>
+        </article>
+
+        <!-- Car 4 -->
+        <article class="car-card">
+            <img src="https://images.pexels.com/photos/1545743/pexels-photo-1545743.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mercedes E-Class">
+            <div class="car-info">
+                <h3>Mercedes E-Class</h3>
+                <p class="price">$72,300</p>
+                <p>2023 • Diesel</p>
+                <button onclick="alert('Interested in Mercedes E-Class')">Buy Now</button>
+            </div>
+        </article>
+
+        <!-- Car 5 -->
+        <article class="car-card">
+            <img src="https://images.unsplash.com/photo-1606664515524-ed1285a7a156?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Porsche 911">
+            <div class="car-info">
+                <h3>Porsche 911</h3>
+                <p class="price">$124,900</p>
+                <p>2024 • Petrol</p>
+                <button onclick="alert('Interested in Porsche 911')">Buy Now</button>
+            </div>
+        </article>
+
+        <!-- Car 6 -->
+        <article class="car-card">
+            <img src="https://images.pexels.com/photos/14027812/pexels-photo-14027812.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Range Rover">
+            <div class="car-info">
+                <h3>Range Rover Sport</h3>
+                <p class="price">$95,000</p>
+                <p>2023 • Hybrid</p>
+                <button onclick="alert('Interested in Range Rover')">Buy Now</button>
+            </div>
+        </article>
+
+    </div>
+</main>
+
+<footer>&copy; 2025 CarSell. All rights reserved.</footer>
+
+<script>
+    document.querySelectorAll('.car-card').forEach((card, i) => {
+        card.style.animationDelay = `${i * 0.15}s`;
+    });
+</script>
+</body>
+</html>
